@@ -61,7 +61,14 @@ public class Book {
         this.checkedOutTo = checkedOutTo;
     }
 
-    // custom Method
+    // Custom Method
 
+    public void checkOut( String name ){
+        System.out.println();
+    }
+
+    public void checkIn(){
+
+    }
 
 }
