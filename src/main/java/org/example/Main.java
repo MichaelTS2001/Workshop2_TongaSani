@@ -6,7 +6,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
 
         Book[] books = new Book[] {
                 new Book(1, "978-0-14-312774-1", "The Silent Horizon"),
@@ -33,39 +33,72 @@ public class Main {
 
         //menu prompt
         System.out.println("---------- WELCOME TO THE BOOK STORE! ----------");
-        System.out.println("\n1. Available Books");
-        System.out.println("2. Check Out Books");
-        System.out.println("3. Leave");
+
+       while(true){
+           System.out.println("\n1. Available Books");
+           System.out.println("2. Check Out Books");
+           System.out.println("3. Leave");
+            int input = scanner.nextInt();
+
+           if(input == 1){    // Available Books
+               System.out.println("\nChecked in Books:");
+               for(Book b : books){
+                   if(b.isCheckedOut() == false){
+                       System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle());
+                   }
+
+               }
+               System.out.println("\nWould you like to check out a book?");
+               System.out.println("\t1. Yes");
+               System.out.println("\t2. No");
+
+               int book = scanner.nextInt();
+
+               if(book == 1){
+                   // ask which book the user wants to check out (will provide ID)
+                   System.out.println("Which book would you like to check out?");
+
+                   int bookID = scanner.nextInt();
+
+                   System.out.println("What is your name? ");
+
+                   scanner.nextLine(); // Clears the buffer
+
+                   String name = scanner.nextLine();
+
+                   for(Book b : books){
+                       if(b.getID() == bookID){
+                           b.checkOut(name);
+                       }
+
+                   }
 
 
-        if(input.nextInt() == 1){
-            System.out.println("Checked in Books:");
-            for(Book b : books){
-                System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle());
-            }
-            System.out.println("\nWould you like to check out a book?");
-            System.out.println("\t1. Yes");
-            System.out.println("\t2. No");
 
-            input.nextLine();
+                   // Ask the user their name
 
-            if(input.nextInt() == 1){
-                System.out.println("Enter your name: ");
-                input.;
-
-            }
-            else{
-
-            }
+                   // Use check out method on the book
+               }
+               else{
+                   System.out.println("\nBack to Main Menu");
+               }
 
 
-        }
-        else if(input.nextInt() == 2){
+           }
+           else if(input == 2){   // Checked out books
+               System.out.println("I want to check out a book\n");
 
-        }
-        else{
-            System.out.println("Thank you for visiting our Book Store!");
-            System.exit(0);
-        }
+               for(Book b : books){
+                   if(b.isCheckedOut() == true){
+                       System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle());
+                   }
+
+               }
+           }
+           else{
+               System.out.println("Thank you for visiting our Book Store!");
+               System.exit(0);
+           }
+       }
     }
 }
