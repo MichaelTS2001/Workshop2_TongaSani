@@ -46,7 +46,6 @@ public class Main {
                    if(b.isCheckedOut() == false){
                        System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle());
                    }
-
                }
                System.out.println("\nWould you like to check out a book?");
                System.out.println("\t1. Yes");
@@ -60,40 +59,47 @@ public class Main {
 
                    int bookID = scanner.nextInt();
 
+                   // Ask the user their name
+
                    System.out.println("What is your name? ");
 
                    scanner.nextLine(); // Clears the buffer
 
                    String name = scanner.nextLine();
 
+                   // Use check out method on the book
+
                    for(Book b : books){
                        if(b.getID() == bookID){
                            b.checkOut(name);
                        }
-
                    }
-
-
-
-                   // Ask the user their name
-
-                   // Use check out method on the book
                }
                else{
                    System.out.println("\nBack to Main Menu");
                }
-
-
            }
            else if(input == 2){   // Checked out books
-               System.out.println("I want to check out a book\n");
+               System.out.println("Show checked out books\n");
 
                for(Book b : books){
                    if(b.isCheckedOut() == true){
-                       System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle());
+                       System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle()
+                               + " / Checked out by: " + b.getCheckedOutTo());
                    }
+               }
+
+               System.out.println("Would you like to check in a book?");
+               System.out.println("\t1. Yes");
+               System.out.println("\t2. No");
+
+               int checkIn = scanner.nextInt();
+
+               if(checkIn == 1){
 
                }
+
+
            }
            else{
                System.out.println("Thank you for visiting our Book Store!");
