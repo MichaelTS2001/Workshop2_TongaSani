@@ -65,10 +65,14 @@ public class Book {
 
     public void checkOut( String name ){
         System.out.println();
+
+        this.checkedOutTo = name;
+        this.isCheckedOut = true;
     }
 
     public void checkIn(){
-
+        this.checkedOutTo = "";
+        this.isCheckedOut = false;
     }
 
 }
