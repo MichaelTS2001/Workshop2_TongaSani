@@ -11,12 +11,12 @@ public class Book {
 
     //constructor(s)
 
-    public Book(int ID, String ISBN, String title, boolean isCheckedOut, String checkedOutTo) {
+    public Book(int ID, String ISBN, String title) {
         this.ID = ID;
         this.ISBN = ISBN;
         this.title = title;
-        this.isCheckedOut = isCheckedOut;
-        this.checkedOutTo = checkedOutTo;
+        isCheckedOut = false;
+        this.checkedOutTo = "";
     }
 
     // getters and setters
