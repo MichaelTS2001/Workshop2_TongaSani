@@ -30,5 +30,42 @@ public class Main {
                 new Book(19, "978-1-9821-5728-9", "The Final Cipher"),
                 new Book(20, "978-0-593-49861-3", "Dreams of the Unknown")
         };
+
+        //menu prompt
+        System.out.println("---------- WELCOME TO THE BOOK STORE! ----------");
+        System.out.println("\n1. Available Books");
+        System.out.println("2. Check Out Books");
+        System.out.println("3. Leave");
+
+
+        if(input.nextInt() == 1){
+            System.out.println("Checked in Books:");
+            for(Book b : books){
+                System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle());
+            }
+            System.out.println("\nWould you like to check out a book?");
+            System.out.println("\t1. Yes");
+            System.out.println("\t2. No");
+
+            input.nextLine();
+
+            if(input.nextInt() == 1){
+                System.out.println("Enter your name: ");
+                input.;
+
+            }
+            else{
+
+            }
+
+
+        }
+        else if(input.nextInt() == 2){
+
+        }
+        else{
+            System.out.println("Thank you for visiting our Book Store!");
+            System.exit(0);
+        }
     }
 }

@@ -15,8 +15,6 @@ public class Book {
         this.ID = ID;
         this.ISBN = ISBN;
         this.title = title;
-        isCheckedOut = false;
-        this.checkedOutTo = "";
     }
 
     // getters and setters
