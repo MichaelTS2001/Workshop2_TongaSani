@@ -89,17 +89,23 @@ public class Main {
                    }
                }
 
-               System.out.println("Would you like to check in a book?");
-               System.out.println("\t1. Yes");
-               System.out.println("\t2. No");
+               System.out.println("\n1 - to Check in a book");
+               System.out.println("2 - to go back to the home screen");
 
                int checkIn = scanner.nextInt();
 
                if(checkIn == 1){
+                   System.out.println("Enter book ID you would like to check in:");
 
+                   int bookIDcheckIn = scanner.nextInt();
+
+                   for(Book b : books){
+                       if(b.getID() == bookIDcheckIn){
+                           b.checkIn();
+                           System.out.println(b.getID() + ". ISBN: " + b.getISBN() + ", Title: " + b.getTitle());
+                       }
+                   }
                }
-
-
            }
            else{
                System.out.println("Thank you for visiting our Book Store!");
